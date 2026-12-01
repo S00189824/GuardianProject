@@ -10,7 +10,6 @@
     <Folder Include="MSI Scanner\" />
     <Folder Include="Scanners\" />
     <Folder Include="ServiceScanner\" />
-    <Folder Include="Runtime Scanner\" />
   </ItemGroup>
 
   <ItemGroup>

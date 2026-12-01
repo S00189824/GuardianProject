@@ -7,5 +7,6 @@
         public string Publisher { get; set; } = string.Empty;
         public string? InstallLocation { get; set; }
         public DateTime ScanDate { get; set; }
+        public string Identity => $"{Name}|{Publisher}";
     }
 }

@@ -21,8 +21,8 @@ namespace Guardian.Scanner.RegistryScanner
 
             _logger.LogInformation("Starting registry software scan");
 
-            applications.AddRange(ScanRegisryHive(RegistryHive.LocalMachine, @"SOFTWARE\Microsoft\Windows NT\CurrentVersion"));
-            applications.AddRange(ScanRegisryHive(RegistryHive.LocalMachine, @"SOFTWARE\WOW6432Node\Microsoft\Windows NT\CurrentVersion"));
+            applications.AddRange(ScanRegisryHive(RegistryHive.LocalMachine, @"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall"));
+            applications.AddRange(ScanRegisryHive(RegistryHive.LocalMachine, @"SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall"));
 
             _logger.LogInformation("Registry scan completed. Found {Count} applications", applications.Count());
 
@@ -43,21 +43,16 @@ namespace Guardian.Scanner.RegistryScanner
                 return applications;
             }
 
-            if (uninstallKey != null)
-            {
-                _logger.LogInformation("Could not open registry path {Path}", path);
-                return applications;
-            }
 
             foreach (string subKeyName in uninstallKey.GetSubKeyNames())
             {
-                _logger.LogInformation("Found registry key", subKeyName);
+                _logger.LogDebug("Found registry key {SubKeyName}", subKeyName);
                 try
                 {
-                    _logger.LogInformation("Found registry key", subKeyName);
+                    
                     using RegistryKey? appKey = uninstallKey.OpenSubKey(subKeyName);
 
-                    if (appKey != null)
+                    if (appKey == null)
                         continue;
 
                     string? displayName = appKey.GetValue("DisplayName")?.ToString();

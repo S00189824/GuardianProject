@@ -7,9 +7,16 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Database creation\" />
-    <Folder Include="Repositories\" />
     <Folder Include="SQLite Access\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.14" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Guardian.Common\Guardian.Common.csproj" />
+    <ProjectReference Include="..\Guardian.Scanner\Guardian.Scanner.csproj" />
   </ItemGroup>
 
 </Project>

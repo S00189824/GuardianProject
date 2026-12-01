@@ -9,10 +9,13 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="8.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="11.0.0" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Guardian.Common\Guardian.Common.csproj" />
     <ProjectReference Include="..\Guardian.Scanner\Guardian.Scanner.csproj" />
+    <ProjectReference Include="..\Guardian.Storage\Guardian.Storage.csproj" />
+    <ProjectReference Include="..\Guardian.VulnerabilityFeeds\Guardian.VulnerabilityFeeds.csproj" />
   </ItemGroup>
 </Project>
